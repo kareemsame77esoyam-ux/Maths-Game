@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Addition Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+      padding: 50px;
+      position: relative;
+      min-height: 100vh;
+    }
+    h1 { color: #333; }
+    #question { font-size: 24px; margin: 20px; }
+    input { font-size: 18px; padding: 5px; width: 80px; text-align: center; }
+    button { font-size: 18px; padding: 8px 15px; margin-top: 10px; }
+    #feedback { font-size: 20px; margin-top: 20px; font-weight: bold; }
+
+    /* Logo */
+    #logo {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 80px;
+    }
+
+    /* Score */
+    #score {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #006400;
+    }
+
+    /* Teacher name footer */
+    footer {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <!-- School Logo -->
+  <img id="logo" src="school-logo.png" alt="School Logo">
+
+  <!-- Score -->
+  <div id="score">Score: 0</div>
+
+  <h1>🎲 Addition Game up to 10 🎲</h1>
+  <div id="question"></div>
+  <input type="number" id="answer" placeholder="Your answer">
+  <br>
+  <button onclick="checkAnswer()">Submit</button>
+  <div id="feedback"></div>
+
+  <!-- Teacher name -->
+  <footer>
+    Maryan Malak – مدرسة المادة
+  </footer>
+
+  <!-- Applause sound -->
+  <audio id="applause" src="applause.mp3"></audio>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    let num1, num2;
+    let score = 0;
+
+    function newQuestion() {
+      num1 = Math.floor(Math.random() * 6) + 1; // 1–6
+      num2 = Math.floor(Math.random() * 4) + 1; // 1–4
+      document.getElementById("question").innerText = 
+        `What is ${num1} + ${num2}?`;
+      document.getElementById("answer").value = "";
+      document.getElementById("feedback").innerText = "";
+    }
+
+    function checkAnswer() {
+      const userAnswer = parseInt(document.getElementById("answer").value);
+      if (userAnswer === num1 + num2) {
+        document.getElementById("feedback").innerText = "✅ Correct! Well done!";
+        
+        // Play applause
+        document.getElementById("applause").play();
+
+        // Confetti effect
+        confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 }
+        });
+
+        // Increase score
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+
+        setTimeout(newQuestion, 2000); // new question after 2s
+      } else {
+        document.getElementById("feedback").innerText = "❌ Try again!";
+      }
+    }
+
+    // Start with first question
+    newQuestion();
+  </script>
+</body>
+</html>
